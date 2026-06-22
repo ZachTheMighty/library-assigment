@@ -3,20 +3,17 @@ const form = document.querySelector("form");
 const library = document.querySelector("main");
 
 class Book {
-  constructor(title, author, numOfPages, haveRead)
-  {
-  this.title = title;
-  this.author = author;
-  this.numOfPages = numOfPages;
-  this.haveRead = haveRead;
-  this.id = crypto.randomUUID();
-  this.isDisplayed = false;
+  constructor(title, author, numOfPages, haveRead) {
+    this.title = title;
+    this.author = author;
+    this.numOfPages = numOfPages;
+    this.haveRead = haveRead;
+    this.id = crypto.randomUUID();
+    this.isDisplayed = false;
   }
 
-  toggleRead()
-  {
-
-  this.haveRead = !this.haveRead;
+  toggleRead() {
+    this.haveRead = !this.haveRead;
   }
 }
 
@@ -112,6 +109,15 @@ form.addEventListener("submit", (e) => {
   let author = form.author.value;
   let numOfPages = form.numOfPages.value;
   let haveRead = form.haveRead.value === "true"; // convert string "true" to bool true
+
+  if (title.length === 0) {
+    form.title.classList.add("invalid");
+    form.title.parentElement.classList.add("error");
+    return;
+  }
+
+  form.title.classList.remove("invalid");
+  form.title.parentElement.classList.remove("error");
 
   addBookToLibrary(title, author, numOfPages, haveRead);
   displayBook();

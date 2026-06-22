@@ -61,6 +61,10 @@ input:focus {
   outline: 0;
 }
 
+form > div:first-of-type {
+  position: relative;
+}
+
 form > div {
   display: flex;
   flex-flow: column nowrap;
@@ -85,8 +89,7 @@ main > * {
   flex: 1 1 40%;
 }
 
-main:empty
-{
+main:empty {
   background-color: white;
   justify-content: center;
 }
@@ -96,7 +99,6 @@ main:empty::after {
   font-weight: 500;
   content: "Your library is empty. click on the button above to add some books.";
 }
-
 
 .book {
   background-color: #6d24ff;
@@ -115,6 +117,22 @@ main:empty::after {
   font-size: 2rem;
   font-weight: 600;
   letter-spacing: 3px;
+}
+
+.error::after {
+  content: "Book title is required";
+  border: 1px solid red;
+  border-bottom: 0;
+  position: absolute;
+  font-size: 0.8rem;
+  right: 40px;
+  top: 1px;
+  padding: 2px;
+  border-radius: 4px;
+}
+
+input#title.invalid {
+  border: 2px solid red;
 }
 
 .title,
